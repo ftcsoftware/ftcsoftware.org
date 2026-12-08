@@ -1,9 +1,10 @@
 {
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "ftcsoftware",
-    "compatibility_date": "2026-08-29",
+    "compatibility_date": "2026-08-31",
     "assets": {
-        "directory": "./dist"
+        "directory": "./dist",
+        "not_found_handling": "404-page"
     },
     "preview_urls": true
 }

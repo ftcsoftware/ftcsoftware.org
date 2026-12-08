@@ -1,13 +1,15 @@
 ---
 title: Exercise - Kitbot Rewrite, Pt. 2
 description: Rewriting the kitbot code in stage 1A to command-based
-prev: learning-course/stage1/stage1b/suppliers-in-command-based
-next: learning-course/stage1/stage1b/spot-the-error-pt2
 codeRegionSources:
     default: stage1/stage1b/snippets/src/main/java/sources/CommandBasedKitbotPt2.java
+    checkUpDrivetrainCTRE: stage1/stage1b/solutions/ctre/src/main/java/first/robot/mechanisms/Drivetrain.java
+    checkUpDrivetrainREV: stage1/stage1b/solutions/rev/src/main/java/first/robot/mechanisms/Drivetrain.java
 ---
 
 import Aside from '@components/Aside.astro';
+import { REV_CTRE_CHOOSER_KEY } from '@data/tabsSyncKeys.ts';
+import { TabItem, Tabs } from '@astrojs/starlight/components';
 
 ### What You'll Accomplish
 
@@ -30,10 +32,7 @@ Then, do the following:
 3. Initialize an `OnboardIMU` object named `imu`.
 4. Initialize a `DrivetrainSim` object named `drivetrainSim` and make a method named `periodic()` that runs the drivetrain sim `periodic()` method.
 
-<details class="accordion">
-    <summary>Hint</summary>
-    Refer back to Stage 1A for how to do these steps.
-</details>
+<Aside type="hint">Refer back to Stage 1A for how to do these steps.</Aside>
 
 ### Task 2: Controlling the Drivetrain
 
@@ -45,18 +44,15 @@ To do that, write the following:
 2. An `idle()` command that commands `0.0` speed and `0.0` rotation, and is set as the default command in the constructor.
 3. An `arcadeDrive(DoubleSupplier forwardThrottle, DoubleSupplier rotationThrottle)` command that continuously updates the drive motor speeds using the values from the suppliers.
 
-<details class="accordion">
-    <summary>Item 1, Hint 1</summary>
+<Aside type="hint" title="Item 1, Hint 1">
     The constructor of the `Robot` class in stage 1A contains the code to
     configure the drivetrain motors.
-</details>
-<details class="accordion">
-    <summary>Item 1, Hint 2</summary>
+</Aside>
+<Aside type="hint" title="Item 1, Hint 2">
     We want to configure our motors when a new `Drivetrain` instance is created.
     What Java declaration defines the code that runs when a class is instantiated?
-</details>
-<details class="accordion">
-    <summary>Item 3 Hint</summary>
+</Aside>
+<Aside type="hint" title="Item 3 Hint">
     Since the joystick values change constantly, you must fetch the speed and
     rotation from the suppliers inside the command's loop. You should have the
     following inside of your command's body: 
@@ -64,7 +60,7 @@ To do that, write the following:
 
     ```
 
-</details>
+</Aside>
 
 ### Task 3: Using the Drivetrain
 
@@ -77,21 +73,19 @@ Now that we have a `Drivetrain` class, we need to set it up to be used in our ro
    In the constructor, set the drivetrain's default command to `arcadeDrive`.
    Pass lambda expressions that read from your controller's joystick axes.
 
-<details class="accordion">
-    <summary>Hint 1</summary>
+<Aside type="hint" title="Hint 1">
     You can create an arcade drive command like so:
     ```java #driveCommand
     
     ```
     Can you figure out the expressions to replace `forwardThrottle` and `rotationThrottle` with?
-</details>
-<details class="accordion">
-    <summary>Hint 2</summary>
+</Aside>
+<Aside type="hint" title="Hint 2">
     The expression for the `forwardThrottle` argument is `() -> -xbox.getLeftY()`, since we 
     want to recompute the value of `-xbox.getLeftY()` while the `arcadeDrive` command is running. <br /> <br />
     Can you figure out the expression for the `rotationThrottle` argument, considering
     that the goal is to recompute the value of `xbox.getRightX()`?
-</details>
+</Aside>
 
 <Aside type="note">
     You might notice that we're calling `setDefaultCommand` twice - once in
@@ -101,11 +95,31 @@ Now that we have a `Drivetrain` class, we need to set it up to be used in our ro
     command set in the constructor (`idle()`) will apply.
 </Aside>
 
+### Check Up
+
+By now your Drivetrain mechanism should look like this and VS code should not be giving you any errors.
+
+<Aside type="answer" title="Solution">
+    <Tabs syncKey={REV_CTRE_CHOOSER_KEY}>
+        <TabItem label="CTRE">
+            ```java {checkUpDrivetrainCTRE}#CheckUpDrivetrain
+            ```
+
+        </TabItem>
+        <TabItem label="REV">
+            ```java {checkUpDrivetrainREV}#CheckUpDrivetrain
+            ```
+
+        </TabItem>
+    </Tabs>
+
+</Aside>
+
 ### Task 4: Create Auto Mode Files
 
 We need to create two new files to define our autonomous OpModes.
 
-Create 2 Java files in the `opmode` package, named `DriveStraightAutoMode.java` and `TurnInPlaceAutoMode.java`,
+Create 2 Java files in the `opmode` package, named `DriveStraight.java` and `DriveBackThenShoot.java`,
 before deleting the `MyAuto.java` file.
 Copy-paste the following code in each file,
 while replacing `MyOpModeName` with the correct name for each opmode:
@@ -118,25 +132,23 @@ while replacing `MyOpModeName` with the correct name for each opmode:
 
 This auto will drive the robot straight forwards for 4 seconds.
 
-In the `start()` method of `DriveStraightAutoMode.java`, schedule
+In the `start()` method of `DriveStraight.java`, schedule
 an `arcadeDrive` command with a timeout of 4 seconds.
 Then, do the following:
 
-1. Rename the class defined in `DriveStraightAutoMode.java` to `DriveStraightAutoMode`.
+1. Rename the class defined in `DriveStraight.java` to `DriveStraight`.
 2. In the `start()` method, schedule an `arcadeDrive` command with a timeout of 4 seconds.
    This `arcadeDrive` command should have a constant forward throttle of `0.5`
    and a constant rotational throttle of `0`.
 
-<details class="accordion">
-    <summary>Hint 1</summary>
+<Aside type="hint" title="Hint 1">
     To schedule a command without a trigger, use `Scheduler.getDefault().schedule(Command)`:
     ```java #startMethod
     
     ```
     Can you figure out what `myAutoCommand` should be? 
-</details>
-<details class="accordion">
-    <summary>Hint 2</summary>
+</Aside>
+<Aside type="hint" title="Hint 2">
     A `DoubleSupplier` with syntax `() -> 0.5` will always return 
     0.5 when its `getAsDouble()` method is called. <br /> <br />
     Use this information to complete the following `Command` by
@@ -145,42 +157,69 @@ Then, do the following:
     
     ```
 
-</details>
+</Aside>
 
-### Task 6: Rotate in Place Command
+### Task 6: Drive Back then Shoot Autonomous
 
-This command will rotate the robot a certain number of degrees.
+Driving back and shooting is a common auto found in the 2026 game, REBUILT.
+At the start
+of auto, the drive team would line up the kitbot to the wall of the scoring location.
+The kitbot would then drive backwards, and finally shoot the preloaded balls.
 
-Create a new `Command` in `Drivetrain.java`, called `rotateInPlace`,
-with the parameters `double angleDegrees` and `DoubleSupplier rotationThrottle`.
-It should execute these actions, in order:
+Create a `Command`-returning method named `autoCommand()`, with the following requirements:
 
-1. Define a local variable, named `targetAngle`, whose value is the sum of `angleDegrees` and the robot's current yaw.
-   To get the robot's current yaw, call `imu.getRotation2d().getDegrees()`.
-2. Call `differentialDrive.arcadeDrive()` in a while loop,
-   which should continue while the robot's current yaw is less than the `targetAngle`.
+1. The command returned from that method should have no requirements.
+2. First, it should drive backwards with the `robot.drivetrain.arcadeDrive()` command, at a throttle of `-0.2`, for 2 seconds.
+3. Then, it should run the `robot.shooter.shoot()` and `robot.feeder.feed()` commands simultaneously.
 
-<details class="accordion">
-    <summary>Hint</summary>
-    ```java #rotateInPlaceBody
+Then, in the `start()` method of the OpMode, schedule the `autoCommand()` we just created.
 
+<Aside type="hint" title="Hint 1">
+    ```java #autoCmdDef
     ```
+</Aside>
+<Aside type="hint" title="Hint 2">
+    What should you put in the curly brackets? <br />
+    `Command.noRequirements(coroutine -> {}).named("Drive Back Then Shoot")`
+</Aside>
+<Aside type="hint" title="Hint 3">
+    `coroutine.await(Command)` runs a command from start to finish inside of another.
+</Aside>
+<Aside type="hint" title="Hint 4">
+    Look at the `DriveStraight.java` class. There, you wrote a command to drive forward,
+    at a throttle of 0.5, for 4 seconds. Try copy-pasting that command into a
+    `coroutine.await()` call, while changing some parameters.
+</Aside>
+<Aside type="hint" title="Hint 5">
+    To run 2 commands simultaneously, call `coroutine.awaitAll(command1, command2)` inside
+    of another command.
+</Aside>
 
-</details>
+# Running everything in sim
 
-### Task 7: Rotate in Place Autonomous
+Just like in stage 1A, you can press `W` to drive forward, `S` to drive backward,
+`A` and `D` to rotate, `E` to intake and `R` to outtake.
 
-Finally, use the `rotateInPlace` command to implement a turn-in-place autonomous within `TurnInPlaceAutoMode.java`.
-It should rotate the robot 90 degrees from its starting position, at a throttle of 0.2.
+Shooting is still mapped to the `Q` button; however, you now have to hold the button down
+for >2 seconds before a shooting animation appears.
+Commands v3 has made it easier
+for us to program a "spinup" sequence, where the launcher can get up to speed for 2 secs
+before balls are serialized through it.
 
-<details class="accordion">
-    <summary>Hint</summary>
-    Use the `Scheduler` to schedule a new `rotateInPlace` command, just like how
-    task 3 accomplishes this.
-</details>
+<Aside type="note">
+    For instructions on how to setup sim, see
+    [here](/learning-course/stage1/stage1a/drivetrain-sim/#simulating-code) and
+    [here](/learning-course/stage1/stage1a/kitbot-additional-motors/#3d-sim).
+</Aside>
 
-# Solution
+# Solutions
 
 The solutions to this stage can be found below:
 [CTRE](https://github.com/ftcsoftware/Stage1B-Solution-CTRE)
 [REV](https://github.com/ftcsoftware/Stage1B-Solution-REV)
+
+<Aside type="tip">
+    Before going to the next step, commit and push your changes to GitHub! If
+    you need a reminder on how to do so, review [Git-Uploading
+    Code.](/learning-course/stage0/git/)
+</Aside>

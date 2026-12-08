@@ -1,11 +1,9 @@
 ---
 title: Welcome to FTCSoftware.org
-description: A comprehensive learning guide and technical reference for FTC programming
+description: The comprehensive guide for learning FTC programming
 template: splash
-prev: false
-next: false
 hero:
-    tagline: The comprehensive learning guide and technical reference for FTC programming
+    tagline: The comprehensive guide for learning FTC programming
     image:
         html: '<img src="/favicon.svg" alt="FTCSoftware.org logo" />'
     actions:
@@ -16,22 +14,30 @@ hero:
 import HomeCard from '../../components/HomeCard.astro';
 
 <div class="home-cards-grid">
-    <HomeCard
-        title="Getting Started"
-        href="/learning-course/"
-        icon="check"
-        description="Everything you need to know to get started coding."
-    />
+
     <HomeCard
         title="Educator's Guide"
         href="/educators-guide/introduction"
         icon="book"
-        description="A guide for educators implementing the FTCSoftware.org Learning Course."
+        description="A guide for educators implementing the FTCSoftware Learning Course."
     />
     <HomeCard
-        description="Help contribute! Since FTCSoftware.org is in such an early stage right now, we are in need of contributors."
-        icon="wrench"
+        title="Learn Commands V3"
+        href="/learning-course/stage1/stage1b/stage-overview"
+        icon="check"
+        description="Have FTC programming experience? Learn Commands v3 with Stage 1B."
+    />
+    <HomeCard
+        title="Resources"
+        href="/resources/overview"
+        icon="folder"
+        description="A collection of examples, documentation, hardware intro and more!"
+    />
+    <HomeCard
+        description="Help contribute! A guide for how to contribute to FTCSoftware."
+        icon="sourcebranch"
         href="/contribution/"
         title="Contribution"
     />
+
 </div>
