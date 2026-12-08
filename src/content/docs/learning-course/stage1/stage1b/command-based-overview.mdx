@@ -1,8 +1,6 @@
 ---
 title: The Concepts of Command-Based Programming
 description: The what, how, and why of commands
-prev: false
-next: learning-course/stage1/stage1b/the-command-body
 ---
 
 import Aside from '@components/Aside.astro';
@@ -10,14 +8,22 @@ import ContentImage from '@components/ContentImage.astro';
 
 ### What is Command-Based Programming?
 
+<Aside type="caution">
+    WPILib offers two command-based frameworks: Commands v2 and Commands v3. The
+    FTCSoftware curriculum uses Commands v3, which is new for the 2027 season,
+    and is not compatible with Commands v2. If you are unsure which version your
+    team uses, ask a team member!
+</Aside>
+
 Up until now, most of the code you've written has been akin to a
 set of instructions (execute this task, then this, and finally this).
 However, robots (and humans!) don't just execute a set of tasks and shut down.
 
 Imagine your daily routine.
-When your alarm clock rings, you turn it off, then tumble out of bed.
+When an alarm clock rings, you turn it off, then tumble out of bed.
 When your belly rumbles, you walk to the fridge, then get a snack.
-When the clock strikes 8 AM, you open the front door to leave for school.
+When the clock strikes 8 AM,
+you open the front door to leave for school.
 
 <ContentImage src="/learning-course/stage1/stage1b/human-flow-diagram.webp" />
 
@@ -26,7 +32,7 @@ certain kinds of stimuli.
 
 Command-based programming models robot behavior in a similar way.
 
-1. It defines behaviors/actions(tumbling out of bed, getting a snack, etc.) as `Command`s.
+1. It defines behaviors/actions (tumbling out of bed, getting a snack, etc.) as `Command`s.
 2. It defines the stimuli that trigger these behaviors (a ringing alarm clock, a rumbling belly, etc.) as `Trigger`s.
 
 For instance, a command-based robot might have the following structure:
@@ -64,7 +70,7 @@ the mechanisms they require - thus, mechanisms are also called "requirements".
 
 An intake is a mechanism because your code controls its speed.
 On the other hand,
-an apriltag camera wouldn't be because your code only reads data from it, but doesn't update its state.
+an AprilTag camera wouldn't be because your code only reads data from it, but doesn't update its state.
 
 <Aside type="note">
     In the human case, your arms and legs would be mechanisms, but your ears
