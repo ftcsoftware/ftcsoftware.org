@@ -1,5 +1,8 @@
 allowBuilds:
     esbuild: true
     sharp: true
-    '@vvago/vale': true
+    '@frcsoftware/vale': true
     workerd: true
+
+overrides:
+    'satteri': '^0.10.5'

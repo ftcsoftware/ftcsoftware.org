@@ -20,19 +20,11 @@ jobs:
             - name: Checkout your repository using git
               uses: actions/checkout@v7
 
-            # No version pin: action-setup reads `packageManager` from
-            # package.json, so pnpm stays in sync with the lockfile.
-            - name: Install pnpm
-              uses: pnpm/action-setup@v6
-
-            - name: Setup Node
-              uses: actions/setup-node@v6
+            - name: Install pnpm, Node, and dependencies
+              uses: pnpm/setup@v2.1.0
               with:
-                  node-version: 24
-                  cache: pnpm
-
-            - name: Install dependencies
-              run: pnpm install --frozen-lockfile
+                  cache: true
+                  require-lockfile: true
 
             # CI check only. Cloudflare Workers Builds handles production
             # deploys and PR preview URLs.
